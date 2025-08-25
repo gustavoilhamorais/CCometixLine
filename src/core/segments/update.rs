@@ -1,5 +1,5 @@
 use super::{Segment, SegmentData};
-use crate::config::{InputData, SegmentId};
+use crate::config::{BuiltInSegment, InputData, SegmentId};
 use crate::updater::UpdateState;
 
 #[derive(Default)]
@@ -24,6 +24,6 @@ impl Segment for UpdateSegment {
     }
 
     fn id(&self) -> SegmentId {
-        SegmentId::Update
+        SegmentId::BuiltIn(BuiltInSegment::Update)
     }
 }

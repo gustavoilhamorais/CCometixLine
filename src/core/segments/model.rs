@@ -1,5 +1,5 @@
 use super::{Segment, SegmentData};
-use crate::config::{InputData, SegmentId};
+use crate::config::{BuiltInSegment, InputData, SegmentId};
 use std::collections::HashMap;
 
 #[derive(Default)]
@@ -21,7 +21,7 @@ impl Segment for ModelSegment {
     }
 
     fn id(&self) -> SegmentId {
-        SegmentId::Model
+        SegmentId::BuiltIn(BuiltInSegment::Model)
     }
 }
 

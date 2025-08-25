@@ -47,7 +47,7 @@ impl ConfigLoader {
         }
 
         if !created_any {
-            // println!("All built-in theme files already exist");
+            // No new themes were created
         }
 
         Ok(())
@@ -174,7 +174,7 @@ impl Config {
         // Validate segment IDs are unique
         let mut seen_ids = std::collections::HashSet::new();
         for segment in &self.segments {
-            if !seen_ids.insert(segment.id) {
+            if !seen_ids.insert(segment.id.clone()) {
                 return Err(format!("Duplicate segment ID: {:?}", segment.id).into());
             }
         }

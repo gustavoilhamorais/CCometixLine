@@ -33,6 +33,14 @@ pub struct SegmentConfig {
     pub colors: ColorConfig,
     pub styles: TextStyleConfig,
     pub options: HashMap<String, serde_json::Value>,
+    
+    // Custom segment properties
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub command: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub timeout: Option<u64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub on_error: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -61,14 +69,75 @@ pub enum AnsiColor {
     Rgb { r: u8, g: u8, b: u8 },
 }
 
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+pub enum SegmentId {
+    BuiltIn(BuiltInSegment),
+    Custom(String),
+}
+
+impl serde::Serialize for SegmentId {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        let s = match self {
+            SegmentId::BuiltIn(BuiltInSegment::Model) => "model",
+            SegmentId::BuiltIn(BuiltInSegment::Directory) => "directory",
+            SegmentId::BuiltIn(BuiltInSegment::Git) => "git",
+            SegmentId::BuiltIn(BuiltInSegment::Usage) => "usage",
+            SegmentId::BuiltIn(BuiltInSegment::Update) => "update",
+            SegmentId::Custom(name) => name,
+        };
+        s.serialize(serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for SegmentId {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        let s = String::deserialize(deserializer)?;
+        
+        // Try to parse as a built-in segment first
+        match s.as_str() {
+            "model" => Ok(SegmentId::BuiltIn(BuiltInSegment::Model)),
+            "directory" => Ok(SegmentId::BuiltIn(BuiltInSegment::Directory)),
+            "git" => Ok(SegmentId::BuiltIn(BuiltInSegment::Git)),
+            "usage" => Ok(SegmentId::BuiltIn(BuiltInSegment::Usage)),
+            "update" => Ok(SegmentId::BuiltIn(BuiltInSegment::Update)),
+            // If it's not a built-in segment, treat it as custom
+            _ => Ok(SegmentId::Custom(s)),
+        }
+    }
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
-pub enum SegmentId {
+pub enum BuiltInSegment {
     Model,
     Directory,
     Git,
     Usage,
     Update,
+}
+
+impl From<BuiltInSegment> for SegmentId {
+    fn from(built_in: BuiltInSegment) -> Self {
+        SegmentId::BuiltIn(built_in)
+    }
+}
+
+impl From<String> for SegmentId {
+    fn from(custom: String) -> Self {
+        SegmentId::Custom(custom)
+    }
+}
+
+impl From<&str> for SegmentId {
+    fn from(custom: &str) -> Self {
+        SegmentId::Custom(custom.to_string())
+    }
 }
 
 // Legacy compatibility structure

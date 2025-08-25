@@ -1,4 +1,4 @@
-use crate::config::{Config, SegmentId};
+use crate::config::{BuiltInSegment, Config, SegmentId};
 use ratatui::{
     layout::Rect,
     style::{Color, Style},
@@ -47,12 +47,13 @@ impl SegmentListComponent {
             .map(|(i, segment)| {
                 let is_selected = i == selected_segment && *selected_panel == Panel::SegmentList;
                 let enabled_marker = if segment.enabled { "●" } else { "○" };
-                let segment_name = match segment.id {
-                    SegmentId::Model => "Model",
-                    SegmentId::Directory => "Directory",
-                    SegmentId::Git => "Git",
-                    SegmentId::Usage => "Usage",
-                    SegmentId::Update => "Update",
+                let segment_name = match &segment.id {
+                    SegmentId::BuiltIn(BuiltInSegment::Model) => "Model",
+                    SegmentId::BuiltIn(BuiltInSegment::Directory) => "Directory",
+                    SegmentId::BuiltIn(BuiltInSegment::Git) => "Git",
+                    SegmentId::BuiltIn(BuiltInSegment::Usage) => "Usage",
+                    SegmentId::BuiltIn(BuiltInSegment::Update) => "Update",
+                    SegmentId::Custom(name) => name.as_str(),
                 };
 
                 if is_selected {

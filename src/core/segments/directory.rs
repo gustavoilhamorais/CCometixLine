@@ -1,5 +1,5 @@
 use super::{Segment, SegmentData};
-use crate::config::{InputData, SegmentId};
+use crate::config::{BuiltInSegment, InputData, SegmentId};
 use std::collections::HashMap;
 
 #[derive(Default)]
@@ -55,6 +55,6 @@ impl Segment for DirectorySegment {
     }
 
     fn id(&self) -> SegmentId {
-        SegmentId::Directory
+        SegmentId::BuiltIn(BuiltInSegment::Directory)
     }
 }

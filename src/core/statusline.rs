@@ -459,31 +459,48 @@ pub fn collect_all_segments(
     let mut results = Vec::new();
 
     for segment_config in &config.segments {
-        let segment_data = match segment_config.id {
-            crate::config::SegmentId::Model => {
-                let segment = ModelSegment::new();
-                segment.collect(input)
-            }
-            crate::config::SegmentId::Directory => {
-                let segment = DirectorySegment::new();
-                segment.collect(input)
-            }
-            crate::config::SegmentId::Git => {
-                let show_sha = segment_config
-                    .options
-                    .get("show_sha")
-                    .and_then(|v| v.as_bool())
-                    .unwrap_or(false);
-                let segment = GitSegment::new().with_sha(show_sha);
-                segment.collect(input)
-            }
-            crate::config::SegmentId::Usage => {
-                let segment = UsageSegment::new();
-                segment.collect(input)
-            }
-            crate::config::SegmentId::Update => {
-                let segment = UpdateSegment::new();
-                segment.collect(input)
+        let segment_data = match &segment_config.id {
+            crate::config::SegmentId::BuiltIn(built_in) => match built_in {
+                crate::config::BuiltInSegment::Model => {
+                    let segment = ModelSegment::new();
+                    segment.collect(input)
+                }
+                crate::config::BuiltInSegment::Directory => {
+                    let segment = DirectorySegment::new();
+                    segment.collect(input)
+                }
+                crate::config::BuiltInSegment::Git => {
+                    let show_sha = segment_config
+                        .options
+                        .get("show_sha")
+                        .and_then(|v| v.as_bool())
+                        .unwrap_or(false);
+                    let segment = GitSegment::new().with_sha(show_sha);
+                    segment.collect(input)
+                }
+                crate::config::BuiltInSegment::Usage => {
+                    let segment = UsageSegment::new();
+                    segment.collect(input)
+                }
+                crate::config::BuiltInSegment::Update => {
+                    let segment = UpdateSegment::new();
+                    segment.collect(input)
+                }
+            },
+            crate::config::SegmentId::Custom(id) => {
+                // Handle custom segments
+                if let Some(command) = &segment_config.command {
+                    let segment = CustomSegment::new(
+                        id.clone(),
+                        command.clone(),
+                        segment_config.timeout,
+                        segment_config.on_error.clone(),
+                    );
+                    segment.collect(input)
+                } else {
+                    // Custom segment without command, skip it
+                    None
+                }
             }
         };
 

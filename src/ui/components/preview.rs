@@ -1,4 +1,4 @@
-use crate::config::{Config, SegmentId};
+use crate::config::{BuiltInSegment, Config, SegmentId};
 use crate::core::segments::SegmentData;
 use crate::core::StatusLineGenerator;
 use ratatui::{
@@ -94,8 +94,8 @@ impl PreviewComponent {
                 continue;
             }
 
-            let mock_data = match segment_config.id {
-                SegmentId::Model => SegmentData {
+            let mock_data = match &segment_config.id {
+                SegmentId::BuiltIn(BuiltInSegment::Model) => SegmentData {
                     primary: "Sonnet 4".to_string(),
                     secondary: "".to_string(),
                     metadata: {
@@ -104,7 +104,7 @@ impl PreviewComponent {
                         map
                     },
                 },
-                SegmentId::Directory => SegmentData {
+                SegmentId::BuiltIn(BuiltInSegment::Directory) => SegmentData {
                     primary: "CCometixLine".to_string(),
                     secondary: "".to_string(),
                     metadata: {
@@ -113,7 +113,7 @@ impl PreviewComponent {
                         map
                     },
                 },
-                SegmentId::Git => SegmentData {
+                SegmentId::BuiltIn(BuiltInSegment::Git) => SegmentData {
                     primary: "master".to_string(),
                     secondary: "✓".to_string(),
                     metadata: {
@@ -125,7 +125,7 @@ impl PreviewComponent {
                         map
                     },
                 },
-                SegmentId::Usage => SegmentData {
+                SegmentId::BuiltIn(BuiltInSegment::Usage) => SegmentData {
                     primary: "78.2%".to_string(),
                     secondary: "· 156.4k".to_string(),
                     metadata: {
@@ -136,7 +136,7 @@ impl PreviewComponent {
                         map
                     },
                 },
-                SegmentId::Update => SegmentData {
+                SegmentId::BuiltIn(BuiltInSegment::Update) => SegmentData {
                     primary: format!("v{}", env!("CARGO_PKG_VERSION")),
                     secondary: "".to_string(),
                     metadata: {
@@ -146,6 +146,15 @@ impl PreviewComponent {
                             env!("CARGO_PKG_VERSION").to_string(),
                         );
                         map.insert("update_available".to_string(), "false".to_string());
+                        map
+                    },
+                },
+                SegmentId::Custom(name) => SegmentData {
+                    primary: format!("{} output", name),
+                    secondary: "".to_string(),
+                    metadata: {
+                        let mut map = HashMap::new();
+                        map.insert("command".to_string(), format!("echo {}", name));
                         map
                     },
                 },

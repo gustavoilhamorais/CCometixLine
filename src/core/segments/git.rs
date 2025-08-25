@@ -1,5 +1,5 @@
 use super::{Segment, SegmentData};
-use crate::config::{InputData, SegmentId};
+use crate::config::{BuiltInSegment, InputData, SegmentId};
 use std::collections::HashMap;
 use std::process::Command;
 
@@ -213,6 +213,6 @@ impl Segment for GitSegment {
     }
 
     fn id(&self) -> SegmentId {
-        SegmentId::Git
+        SegmentId::BuiltIn(BuiltInSegment::Git)
     }
 }

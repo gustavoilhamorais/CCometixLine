@@ -1,5 +1,5 @@
 use super::segment_list::{FieldSelection, Panel};
-use crate::config::{Config, SegmentId, StyleMode};
+use crate::config::{BuiltInSegment, Config, SegmentId, StyleMode};
 use ratatui::{
     layout::Rect,
     style::{Color, Style},
@@ -26,12 +26,13 @@ impl SettingsComponent {
         selected_field: &FieldSelection,
     ) {
         if let Some(segment) = config.segments.get(selected_segment) {
-            let segment_name = match segment.id {
-                SegmentId::Model => "Model",
-                SegmentId::Directory => "Directory",
-                SegmentId::Git => "Git",
-                SegmentId::Usage => "Usage",
-                SegmentId::Update => "Update",
+            let segment_name = match &segment.id {
+                SegmentId::BuiltIn(BuiltInSegment::Model) => "Model",
+                SegmentId::BuiltIn(BuiltInSegment::Directory) => "Directory",
+                SegmentId::BuiltIn(BuiltInSegment::Git) => "Git",
+                SegmentId::BuiltIn(BuiltInSegment::Usage) => "Usage",
+                SegmentId::BuiltIn(BuiltInSegment::Update) => "Update",
+                SegmentId::Custom(name) => name.as_str(),
             };
             let current_icon = match config.style.mode {
                 StyleMode::Plain => &segment.icon.plain,

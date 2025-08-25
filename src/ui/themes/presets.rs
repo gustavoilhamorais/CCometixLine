@@ -1,7 +1,7 @@
 // Theme presets for TUI configuration
 
 use crate::config::{
-    AnsiColor, ColorConfig, Config, IconConfig, SegmentConfig, SegmentId, StyleConfig, StyleMode,
+    AnsiColor, BuiltInSegment, ColorConfig, Config, IconConfig, SegmentConfig, SegmentId, StyleConfig, StyleMode,
     TextStyleConfig,
 };
 use std::collections::HashMap;
@@ -134,7 +134,7 @@ impl ThemePresets {
 
     fn model_segment() -> SegmentConfig {
         SegmentConfig {
-            id: SegmentId::Model,
+            id: SegmentId::BuiltIn(BuiltInSegment::Model),
             enabled: true,
             icon: IconConfig {
                 plain: "🤖".to_string(),
@@ -147,12 +147,15 @@ impl ThemePresets {
             },
             styles: TextStyleConfig::default(),
             options: HashMap::new(),
+            command: None,
+            timeout: None,
+            on_error: None,
         }
     }
 
     fn directory_segment() -> SegmentConfig {
         SegmentConfig {
-            id: SegmentId::Directory,
+            id: SegmentId::BuiltIn(BuiltInSegment::Directory),
             enabled: true,
             icon: IconConfig {
                 plain: "📁".to_string(),
@@ -165,12 +168,15 @@ impl ThemePresets {
             },
             styles: TextStyleConfig::default(),
             options: HashMap::new(),
+            command: None,
+            timeout: None,
+            on_error: None,
         }
     }
 
     fn git_segment() -> SegmentConfig {
         SegmentConfig {
-            id: SegmentId::Git,
+            id: SegmentId::BuiltIn(BuiltInSegment::Git),
             enabled: true,
             icon: IconConfig {
                 plain: "🌿".to_string(),
@@ -187,12 +193,15 @@ impl ThemePresets {
                 opts.insert("show_sha".to_string(), serde_json::Value::Bool(false));
                 opts
             },
+            command: None,
+            timeout: None,
+            on_error: None,
         }
     }
 
     fn usage_segment() -> SegmentConfig {
         SegmentConfig {
-            id: SegmentId::Usage,
+            id: SegmentId::BuiltIn(BuiltInSegment::Usage),
             enabled: true,
             icon: IconConfig {
                 plain: "⚡".to_string(),
@@ -205,6 +214,9 @@ impl ThemePresets {
             },
             styles: TextStyleConfig::default(),
             options: HashMap::new(),
+            command: None,
+            timeout: None,
+            on_error: None,
         }
     }
 
@@ -259,7 +271,7 @@ impl ThemePresets {
     // Minimal theme segments
     fn minimal_model_segment() -> SegmentConfig {
         SegmentConfig {
-            id: SegmentId::Model,
+            id: SegmentId::BuiltIn(BuiltInSegment::Model),
             enabled: true,
             icon: IconConfig {
                 plain: "✽".to_string(),
@@ -272,12 +284,15 @@ impl ThemePresets {
             },
             styles: TextStyleConfig::default(),
             options: HashMap::new(),
+            command: None,
+            timeout: None,
+            on_error: None,
         }
     }
 
     fn minimal_directory_segment() -> SegmentConfig {
         SegmentConfig {
-            id: SegmentId::Directory,
+            id: SegmentId::BuiltIn(BuiltInSegment::Directory),
             enabled: true,
             icon: IconConfig {
                 plain: "~".to_string(),
@@ -290,12 +305,15 @@ impl ThemePresets {
             },
             styles: TextStyleConfig::default(),
             options: HashMap::new(),
+            command: None,
+            timeout: None,
+            on_error: None,
         }
     }
 
     fn minimal_git_segment() -> SegmentConfig {
         SegmentConfig {
-            id: SegmentId::Git,
+            id: SegmentId::BuiltIn(BuiltInSegment::Git),
             enabled: true,
             icon: IconConfig {
                 plain: "⑂".to_string(),
@@ -312,12 +330,15 @@ impl ThemePresets {
                 opts.insert("show_sha".to_string(), serde_json::Value::Bool(false));
                 opts
             },
+            command: None,
+            timeout: None,
+            on_error: None,
         }
     }
 
     fn minimal_usage_segment() -> SegmentConfig {
         SegmentConfig {
-            id: SegmentId::Usage,
+            id: SegmentId::BuiltIn(BuiltInSegment::Usage),
             enabled: true,
             icon: IconConfig {
                 plain: "◐".to_string(),
@@ -330,13 +351,16 @@ impl ThemePresets {
             },
             styles: TextStyleConfig::default(),
             options: HashMap::new(),
+            command: None,
+            timeout: None,
+            on_error: None,
         }
     }
 
     // Gruvbox theme segments
     fn gruvbox_model_segment() -> SegmentConfig {
         SegmentConfig {
-            id: SegmentId::Model,
+            id: SegmentId::BuiltIn(BuiltInSegment::Model),
             enabled: true,
             icon: IconConfig {
                 plain: "🤖".to_string(),
@@ -349,12 +373,15 @@ impl ThemePresets {
             },
             styles: TextStyleConfig { text_bold: true },
             options: HashMap::new(),
+            command: None,
+            timeout: None,
+            on_error: None,
         }
     }
 
     fn gruvbox_directory_segment() -> SegmentConfig {
         SegmentConfig {
-            id: SegmentId::Directory,
+            id: SegmentId::BuiltIn(BuiltInSegment::Directory),
             enabled: true,
             icon: IconConfig {
                 plain: "📁".to_string(),
@@ -367,12 +394,15 @@ impl ThemePresets {
             },
             styles: TextStyleConfig { text_bold: true },
             options: HashMap::new(),
+            command: None,
+            timeout: None,
+            on_error: None,
         }
     }
 
     fn gruvbox_git_segment() -> SegmentConfig {
         SegmentConfig {
-            id: SegmentId::Git,
+            id: SegmentId::BuiltIn(BuiltInSegment::Git),
             enabled: true,
             icon: IconConfig {
                 plain: "🌿".to_string(),
@@ -389,12 +419,15 @@ impl ThemePresets {
                 opts.insert("show_sha".to_string(), serde_json::Value::Bool(false));
                 opts
             },
+            command: None,
+            timeout: None,
+            on_error: None,
         }
     }
 
     fn gruvbox_usage_segment() -> SegmentConfig {
         SegmentConfig {
-            id: SegmentId::Usage,
+            id: SegmentId::BuiltIn(BuiltInSegment::Usage),
             enabled: true,
             icon: IconConfig {
                 plain: "⚡".to_string(),
@@ -407,13 +440,16 @@ impl ThemePresets {
             },
             styles: TextStyleConfig { text_bold: true },
             options: HashMap::new(),
+            command: None,
+            timeout: None,
+            on_error: None,
         }
     }
 
     // Nord theme segments
     fn nord_model_segment() -> SegmentConfig {
         SegmentConfig {
-            id: SegmentId::Model,
+            id: SegmentId::BuiltIn(BuiltInSegment::Model),
             enabled: true,
             icon: IconConfig {
                 plain: "🤖".to_string(),
@@ -438,12 +474,15 @@ impl ThemePresets {
             },
             styles: TextStyleConfig::default(),
             options: HashMap::new(),
+            command: None,
+            timeout: None,
+            on_error: None,
         }
     }
 
     fn nord_directory_segment() -> SegmentConfig {
         SegmentConfig {
-            id: SegmentId::Directory,
+            id: SegmentId::BuiltIn(BuiltInSegment::Directory),
             enabled: true,
             icon: IconConfig {
                 plain: "📁".to_string(),
@@ -468,12 +507,15 @@ impl ThemePresets {
             },
             styles: TextStyleConfig::default(),
             options: HashMap::new(),
+            command: None,
+            timeout: None,
+            on_error: None,
         }
     }
 
     fn nord_git_segment() -> SegmentConfig {
         SegmentConfig {
-            id: SegmentId::Git,
+            id: SegmentId::BuiltIn(BuiltInSegment::Git),
             enabled: true,
             icon: IconConfig {
                 plain: "🌿".to_string(),
@@ -502,12 +544,15 @@ impl ThemePresets {
                 opts.insert("show_sha".to_string(), serde_json::Value::Bool(false));
                 opts
             },
+            command: None,
+            timeout: None,
+            on_error: None,
         }
     }
 
     fn nord_usage_segment() -> SegmentConfig {
         SegmentConfig {
-            id: SegmentId::Usage,
+            id: SegmentId::BuiltIn(BuiltInSegment::Usage),
             enabled: true,
             icon: IconConfig {
                 plain: "⚡".to_string(),
@@ -532,6 +577,9 @@ impl ThemePresets {
             },
             styles: TextStyleConfig::default(),
             options: HashMap::new(),
+            command: None,
+            timeout: None,
+            on_error: None,
         }
     }
 
@@ -554,7 +602,7 @@ impl ThemePresets {
 
     fn powerline_dark_model_segment() -> SegmentConfig {
         SegmentConfig {
-            id: SegmentId::Model,
+            id: SegmentId::BuiltIn(BuiltInSegment::Model),
             enabled: true,
             icon: IconConfig {
                 plain: "🤖".to_string(),
@@ -579,12 +627,15 @@ impl ThemePresets {
             },
             styles: TextStyleConfig::default(),
             options: HashMap::new(),
+            command: None,
+            timeout: None,
+            on_error: None,
         }
     }
 
     fn powerline_dark_directory_segment() -> SegmentConfig {
         SegmentConfig {
-            id: SegmentId::Directory,
+            id: SegmentId::BuiltIn(BuiltInSegment::Directory),
             enabled: true,
             icon: IconConfig {
                 plain: "📁".to_string(),
@@ -609,12 +660,15 @@ impl ThemePresets {
             },
             styles: TextStyleConfig::default(),
             options: HashMap::new(),
+            command: None,
+            timeout: None,
+            on_error: None,
         }
     }
 
     fn powerline_dark_git_segment() -> SegmentConfig {
         SegmentConfig {
-            id: SegmentId::Git,
+            id: SegmentId::BuiltIn(BuiltInSegment::Git),
             enabled: true,
             icon: IconConfig {
                 plain: "🌿".to_string(),
@@ -643,12 +697,15 @@ impl ThemePresets {
                 opts.insert("show_sha".to_string(), serde_json::Value::Bool(false));
                 opts
             },
+            command: None,
+            timeout: None,
+            on_error: None,
         }
     }
 
     fn powerline_dark_usage_segment() -> SegmentConfig {
         SegmentConfig {
-            id: SegmentId::Usage,
+            id: SegmentId::BuiltIn(BuiltInSegment::Usage),
             enabled: true,
             icon: IconConfig {
                 plain: "⚡".to_string(),
@@ -673,6 +730,9 @@ impl ThemePresets {
             },
             styles: TextStyleConfig::default(),
             options: HashMap::new(),
+            command: None,
+            timeout: None,
+            on_error: None,
         }
     }
 
@@ -695,7 +755,7 @@ impl ThemePresets {
 
     fn powerline_light_model_segment() -> SegmentConfig {
         SegmentConfig {
-            id: SegmentId::Model,
+            id: SegmentId::BuiltIn(BuiltInSegment::Model),
             enabled: true,
             icon: IconConfig {
                 plain: "🤖".to_string(),
@@ -712,12 +772,15 @@ impl ThemePresets {
             },
             styles: TextStyleConfig::default(),
             options: HashMap::new(),
+            command: None,
+            timeout: None,
+            on_error: None,
         }
     }
 
     fn powerline_light_directory_segment() -> SegmentConfig {
         SegmentConfig {
-            id: SegmentId::Directory,
+            id: SegmentId::BuiltIn(BuiltInSegment::Directory),
             enabled: true,
             icon: IconConfig {
                 plain: "📁".to_string(),
@@ -742,12 +805,15 @@ impl ThemePresets {
             },
             styles: TextStyleConfig::default(),
             options: HashMap::new(),
+            command: None,
+            timeout: None,
+            on_error: None,
         }
     }
 
     fn powerline_light_git_segment() -> SegmentConfig {
         SegmentConfig {
-            id: SegmentId::Git,
+            id: SegmentId::BuiltIn(BuiltInSegment::Git),
             enabled: true,
             icon: IconConfig {
                 plain: "🌿".to_string(),
@@ -776,12 +842,15 @@ impl ThemePresets {
                 opts.insert("show_sha".to_string(), serde_json::Value::Bool(false));
                 opts
             },
+            command: None,
+            timeout: None,
+            on_error: None,
         }
     }
 
     fn powerline_light_usage_segment() -> SegmentConfig {
         SegmentConfig {
-            id: SegmentId::Usage,
+            id: SegmentId::BuiltIn(BuiltInSegment::Usage),
             enabled: true,
             icon: IconConfig {
                 plain: "⚡".to_string(),
@@ -806,6 +875,9 @@ impl ThemePresets {
             },
             styles: TextStyleConfig::default(),
             options: HashMap::new(),
+            command: None,
+            timeout: None,
+            on_error: None,
         }
     }
 
@@ -828,7 +900,7 @@ impl ThemePresets {
 
     fn powerline_rose_pine_model_segment() -> SegmentConfig {
         SegmentConfig {
-            id: SegmentId::Model,
+            id: SegmentId::BuiltIn(BuiltInSegment::Model),
             enabled: true,
             icon: IconConfig {
                 plain: "🤖".to_string(),
@@ -853,12 +925,15 @@ impl ThemePresets {
             },
             styles: TextStyleConfig::default(),
             options: HashMap::new(),
+            command: None,
+            timeout: None,
+            on_error: None,
         }
     }
 
     fn powerline_rose_pine_directory_segment() -> SegmentConfig {
         SegmentConfig {
-            id: SegmentId::Directory,
+            id: SegmentId::BuiltIn(BuiltInSegment::Directory),
             enabled: true,
             icon: IconConfig {
                 plain: "📁".to_string(),
@@ -883,12 +958,15 @@ impl ThemePresets {
             },
             styles: TextStyleConfig::default(),
             options: HashMap::new(),
+            command: None,
+            timeout: None,
+            on_error: None,
         }
     }
 
     fn powerline_rose_pine_git_segment() -> SegmentConfig {
         SegmentConfig {
-            id: SegmentId::Git,
+            id: SegmentId::BuiltIn(BuiltInSegment::Git),
             enabled: true,
             icon: IconConfig {
                 plain: "🌿".to_string(),
@@ -917,12 +995,15 @@ impl ThemePresets {
                 opts.insert("show_sha".to_string(), serde_json::Value::Bool(false));
                 opts
             },
+            command: None,
+            timeout: None,
+            on_error: None,
         }
     }
 
     fn powerline_rose_pine_usage_segment() -> SegmentConfig {
         SegmentConfig {
-            id: SegmentId::Usage,
+            id: SegmentId::BuiltIn(BuiltInSegment::Usage),
             enabled: true,
             icon: IconConfig {
                 plain: "⚡".to_string(),
@@ -947,6 +1028,9 @@ impl ThemePresets {
             },
             styles: TextStyleConfig::default(),
             options: HashMap::new(),
+            command: None,
+            timeout: None,
+            on_error: None,
         }
     }
 
@@ -969,7 +1053,7 @@ impl ThemePresets {
 
     fn powerline_tokyo_night_model_segment() -> SegmentConfig {
         SegmentConfig {
-            id: SegmentId::Model,
+            id: SegmentId::BuiltIn(BuiltInSegment::Model),
             enabled: true,
             icon: IconConfig {
                 plain: "🤖".to_string(),
@@ -994,12 +1078,15 @@ impl ThemePresets {
             },
             styles: TextStyleConfig::default(),
             options: HashMap::new(),
+            command: None,
+            timeout: None,
+            on_error: None,
         }
     }
 
     fn powerline_tokyo_night_directory_segment() -> SegmentConfig {
         SegmentConfig {
-            id: SegmentId::Directory,
+            id: SegmentId::BuiltIn(BuiltInSegment::Directory),
             enabled: true,
             icon: IconConfig {
                 plain: "📁".to_string(),
@@ -1024,12 +1111,15 @@ impl ThemePresets {
             },
             styles: TextStyleConfig::default(),
             options: HashMap::new(),
+            command: None,
+            timeout: None,
+            on_error: None,
         }
     }
 
     fn powerline_tokyo_night_git_segment() -> SegmentConfig {
         SegmentConfig {
-            id: SegmentId::Git,
+            id: SegmentId::BuiltIn(BuiltInSegment::Git),
             enabled: true,
             icon: IconConfig {
                 plain: "🌿".to_string(),
@@ -1058,12 +1148,15 @@ impl ThemePresets {
                 opts.insert("show_sha".to_string(), serde_json::Value::Bool(false));
                 opts
             },
+            command: None,
+            timeout: None,
+            on_error: None,
         }
     }
 
     fn powerline_tokyo_night_usage_segment() -> SegmentConfig {
         SegmentConfig {
-            id: SegmentId::Usage,
+            id: SegmentId::BuiltIn(BuiltInSegment::Usage),
             enabled: true,
             icon: IconConfig {
                 plain: "⚡".to_string(),
@@ -1088,6 +1181,9 @@ impl ThemePresets {
             },
             styles: TextStyleConfig::default(),
             options: HashMap::new(),
+            command: None,
+            timeout: None,
+            on_error: None,
         }
     }
 }

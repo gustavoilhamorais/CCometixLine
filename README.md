@@ -11,7 +11,7 @@ A high-performance Claude Code statusline tool written in Rust with Git integrat
 
 ![CCometixLine](assets/img1.png)
 
-The statusline shows: Model | Directory | Git Branch Status | Context Window Information
+The statusline shows: Model | Directory | Git Branch Status | Custom Segments | Context Window Information
 
 ## Features
 
@@ -20,8 +20,10 @@ The statusline shows: Model | Directory | Git Branch Status | Context Window Inf
 - **Model display** with simplified Claude model names
 - **Usage tracking** based on transcript analysis
 - **Directory display** showing current workspace
+- **Custom segments** with shell command execution
+- **TOML configuration** with full customization support
 - **Minimal design** using Nerd Font icons
-- **Simple configuration** via command line options
+- **TUI configuration interface** for easy setup
 
 ## Installation
 
@@ -164,36 +166,129 @@ ccline
 # Show help
 ccline --help
 
-# Print default configuration  
-ccline --print-config
+# Print current configuration  
+ccline --print
 
-# TUI configuration mode (planned)
-ccline --configure
+# Initialize configuration file
+ccline --init
+
+# Validate configuration
+ccline --check
+
+# TUI configuration mode
+ccline --config
 ```
 
-## Default Segments
+## Segments
 
-Displays: `Directory | Git Branch Status | Model | Context Window`
+### Built-in Segments
 
-### Git Status Indicators
+CCometixLine includes these built-in segments:
 
-- Branch name with Nerd Font icon
-- Status: `✓` Clean, `●` Dirty, `⚠` Conflicts  
+- **Model**: Displays simplified Claude model names (`claude-4-sonnet` → `Sonnet 4`)
+- **Directory**: Shows current workspace directory name
+- **Git**: Branch name, status indicators, and remote tracking
+- **Usage**: Context window token usage and percentage
+- **Update**: Available updates notification
+
+### Custom Segments
+
+Create unlimited custom segments using shell commands - show system stats, Docker containers, time, weather, or any command output.
+
+**Git Status Indicators:**
+- `✓` Clean, `●` Dirty, `⚠` Conflicts  
 - Remote tracking: `↑n` Ahead, `↓n` Behind
-
-### Model Display
-
-Shows simplified Claude model names:
-- `claude-3-5-sonnet` → `Sonnet 3.5`
-- `claude-4-sonnet` → `Sonnet 4`
-
-### Context Window Display
-
-Token usage percentage based on transcript analysis with context limit tracking.
 
 ## Configuration
 
-Configuration support is planned for future releases. Currently uses sensible defaults for all segments.
+CCometixLine supports full TOML configuration with custom segments. Configuration is stored at `~/.claude/ccline/config.toml`.
+
+### Initialize Configuration
+
+```bash
+# Create default configuration file
+ccline --init
+
+# View current configuration
+ccline --print
+
+# Validate configuration
+ccline --check
+```
+
+### Custom Segments
+
+Add custom segments that execute shell commands and display their output:
+
+```toml
+# Example: Display git changes count
+[[segments]]
+id = "git-changes"
+enabled = true
+command = "git status --porcelain | wc -l | tr -d ' '"
+timeout = 2000
+on_error = "?"
+
+[segments.icon]
+plain = "📝"
+nerd_font = "󰄴"
+
+[segments.colors]
+icon = { c16 = 11 }
+text = { c16 = 11 }
+
+[segments.styles]
+text_bold = false
+
+[segments.options]
+```
+
+### Custom Segment Properties
+
+- **`id`**: Unique identifier for the segment
+- **`command`**: Shell command to execute
+- **`timeout`**: Command timeout in milliseconds (default: 2000)
+- **`on_error`**: Text to display when command fails
+- **`enabled`**: Whether to show the segment
+- **`icon`**: Icons for plain and Nerd Font modes
+- **`colors`**: Color configuration (icon, text, background)
+- **`styles`**: Text styling options
+
+### Example Custom Segments
+
+```toml
+# Current time
+[[segments]]
+id = "current-time"
+enabled = true
+command = "date +'%H:%M'"
+timeout = 1000
+on_error = "--:--"
+
+# CPU usage (macOS)
+[[segments]]
+id = "cpu-usage"
+enabled = true
+command = "top -l 1 | grep 'CPU usage' | awk '{print $3}' | sed 's/%//'"
+timeout = 3000
+on_error = "N/A"
+
+# Docker containers
+[[segments]]
+id = "docker-containers"
+enabled = true
+command = "docker ps -q | wc -l | tr -d ' '"
+timeout = 2000
+on_error = "0"
+
+# Battery status (macOS)
+[[segments]]
+id = "battery"
+enabled = true
+command = "pmset -g batt | grep -o '[0-9]*%' | head -1"
+timeout = 2000
+on_error = "?%"
+```
 
 ## Performance
 
@@ -224,11 +319,13 @@ cargo build --release
 
 ## Roadmap
 
-- [ ] TOML configuration file support
-- [ ] TUI configuration interface
-- [ ] Custom themes
-- [ ] Plugin system
-- [ ] Cross-platform binaries
+- [x] TOML configuration file support ✅
+- [x] Custom segments with shell command execution ✅
+- [x] TUI configuration interface ✅
+- [ ] Advanced custom themes
+- [ ] Plugin system for segments
+- [ ] Cross-platform binary distribution
+- [ ] Segment caching and performance optimization
 
 ## Contributing
 

@@ -1,5 +1,5 @@
 use super::{Segment, SegmentData};
-use crate::config::{InputData, SegmentId, TranscriptEntry};
+use crate::config::{BuiltInSegment, InputData, SegmentId, TranscriptEntry};
 use std::collections::HashMap;
 use std::fs;
 use std::io::{BufRead, BufReader};
@@ -56,7 +56,7 @@ impl Segment for UsageSegment {
     }
 
     fn id(&self) -> SegmentId {
-        SegmentId::Usage
+        SegmentId::BuiltIn(BuiltInSegment::Usage)
     }
 }
 
